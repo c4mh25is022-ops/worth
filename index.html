@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBot – Autonomous Campus Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="logo-icon">🤖</span>
+        <div>
+          <h1>CampusBot</h1>
+          <p>Automated Delivery • 20 Named Robots</p>
+        </div>
+      </div>
+      <div class="fleet-badges">
+        <span class="badge badge-slot" id="active-slot-badge">Slot: Checking...</span>
+        <span class="badge badge-idle">Idle: <b id="idle-count">20</b></span>
+        <span class="badge badge-active">Active: <b id="active-count">0</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- LEFT COLUMN: Student Profile, Stores, Fleet & Animation -->
+    <section class="left-col">
+
+      <!-- Student Details & Validation Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🎓 Student / Staff Verification</h2>
+          <span class="rule-pill">Rooms: 100 – 450 | No MBA/MCA | No Library Inside</span>
+        </div>
+        <div class="student-form-grid">
+          <div class="form-group">
+            <label for="student-name">Student / Staff Name</label>
+            <input type="text" id="student-name" placeholder="e.g., Rahul Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="student-usn">USN / Staff ID</label>
+            <input type="text" id="student-usn" placeholder="e.g., 1RV23CS045" />
+          </div>
+          <div class="form-group">
+            <label for="student-gender">Avatar</label>
+            <select id="student-gender">
+              <option value="boy">👦 Boy Student</option>
+              <option value="girl">👧 Girl Student</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="student-dept">Department</label>
+            <select id="student-dept">
+              <option value="CSE">Computer Science (CSE)</option>
+              <option value="ECE">Electronics (ECE)</option>
+              <option value="ME">Mechanical (ME)</option>
+              <option value="CIVIL">Civil Engineering</option>
+              <option value="LIBRARY">Library (Staff/User)</option>
+              <option value="MBA">MBA (NOT ALLOWED)</option>
+              <option value="MCA">MCA (NOT ALLOWED)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="room-number">Room Number (100 – 450)</label>
+            <input type="number" id="room-number" min="100" max="450" placeholder="e.g., 204" value="204" />
+          </div>
+          <div class="form-group">
+            <label for="time-slot">Allowed Ordering Slot (9 AM – 4 PM)</label>
+            <select id="time-slot">
+              <option value="before">Before Morning Classes (8:15 – 9:00 AM)</option>
+              <option value="break" selected>Short Break Time (10:45 – 11:15 AM)</option>
+              <option value="lunch">Lunch Time (12:45 – 1:45 PM)</option>
+              <option value="after">After College Hours (4:00 – 5:00 PM)</option>
+              <option value="class">During Class Hours (BLOCKED)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="access-warning" class="alert-box hidden"></div>
+      </div>
+
+      <!-- Store Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-store="food">🍱 Annapurna Canteen</button>
+        <button class="tab-btn" data-store="stationery">✏️ Vidya Stationery Mart</button>
+        <button class="tab-btn" data-store="xerox">📄 Campus Print Hub (Xerox)</button>
+      </div>
+
+      <!-- FOOD SECTION: 4 Scrollable Columns -->
+      <div id="store-food" class="store-panel card">
+        <div class="card-header">
+          <h2>Annapurna Canteen — Menu</h2>
+          <span class="subtext">Scroll inside each column to view all items</span>
+        </div>
+        <div class="food-columns">
+          <div class="food-col">
+            <h3>🌅 Breakfast</h3>
+            <div class="scroll-list" id="col-breakfast"></div>
+          </div>
+          <div class="food-col">
+            <h3>🍛 Lunch (₹70–₹100)</h3>
+            <div class="scroll-list" id="col-lunch"></div>
+          </div>
+          <div class="food-col">
+            <h3>☕ Tea, Coffee & Juices</h3>
+            <div class="scroll-list" id="col-drinks"></div>
+          </div>
+          <div class="food-col">
+            <h3>🍟 Snacks (Custom Sauce)</h3>
+            <div class="scroll-list" id="col-snacks"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATIONERY SECTION -->
+      <div id="store-stationery" class="store-panel card hidden">
+        <div class="card-header">
+          <h2>Vidya Stationery Mart</h2>
+          <span class="subtext">Notebooks, Pencils, Glass & Buffer Sheets</span>
+        </div>
+        <div id="stationery-grid" class="catalog-grid"></div>
+      </div>
+
+      <!-- XEROX SECTION -->
+      <div id="store-xerox" class="store-panel card hidden">
+        <div class="card-header">
+          <h2>Campus Print Hub (Xerox & Binding)</h2>
+          <span class="subtext">Specify Front-to-Back & Number of Copies</span>
+        </div>
+        <div class="xerox-custom-box">
+          <div class="form-group">
+            <label for="xerox-type">Print / Copy Type</label>
+            <select id="xerox-type">
+              <option value="bw">Black & White Photocopy (₹2/page)</option>
+              <option value="color">Color Printout (₹10/page)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xerox-side">Side Option</label>
+            <select id="xerox-side">
+              <option value="Front & Back">Front and Back (Duplex)</option>
+              <option value="Single Sided">Single Sided</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xerox-copies">Number of Copies</label>
+            <input type="number" id="xerox-copies" min="1" value="2" />
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <button id="add-xerox-btn" class="btn-primary">+ Add Xerox Order</button>
+          </div>
+        </div>
+        <div id="xerox-grid" class="catalog-grid"></div>
+      </div>
+
+      <!-- Visual Delivery Animation & Live Robot Location -->
+      <div class="card">
+        <div class="card-header">
+          <h2>📍 Live Robot Delivery Tracker</h2>
+          <span class="subtext" id="live-location-text">No active delivery</span>
+        </div>
+        <div class="campus-track">
+          <div class="track-line"></div>
+          <div class="track-stop" style="left: 0%;">
+            <span class="stop-dot"></span>
+            <small>Campus Gate</small>
+          </div>
+          <div class="track-stop" style="left: 33%;">
+            <span class="stop-dot"></span>
+            <small>Entering College</small>
+          </div>
+          <div class="track-stop" style="left: 66%;">
+            <span class="stop-dot"></span>
+            <small>Corridor</small>
+          </div>
+          <div class="track-stop" style="left: 96%;">
+            <span class="stop-dot"></span>
+            <small>Classroom</small>
+          </div>
+          <div id="animated-robot" class="moving-robot" style="left: 0%;">🤖</div>
+        </div>
+      </div>
+
+      <!-- 20 Named Robots Fleet Grid -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🤖 20 Named Delivery Robots</h2>
+          <span class="subtext">Section-allocated autonomous fleet</span>
+        </div>
+        <div id="fleet-grid" class="fleet-grid"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Cart, Payment & Dispatch -->
+    <aside class="right-col">
+      <div class="card sticky-card">
+        <div class="student-badge-preview" id="student-preview">
+          <span id="preview-avatar" class="avatar-icon">👦</span>
+          <div>
+            <strong id="preview-name">Guest Student</strong>
+            <p id="preview-meta">CSE • Room 204</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:12px;">Your Order Bag (<span id="cart-count">0</span> items)</h2>
+
+        <div id="rule-banner" class="rule-banner rule-neutral">
+          Add at least <b>2 items</b> to dispatch a robot. Single-item orders must be collected from the corridor counter.
+        </div>
+
+        <ul id="cart-items" class="cart-items">
+          <li class="empty-cart">Your bag is empty.</li>
+        </ul>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Robot Delivery</span>
+            <span class="free-tag">FREE</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable</span>
+            <span id="total-price">₹0</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method</label>
+          <div class="payment-options">
+            <label class="radio-card">
+              <input type="radio" name="payment" value="upi" checked />
+              <span>📱 UPI (Robot QR Scanner)</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payment" value="phonepe" />
+              <span>🟣 PhonePe</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payment" value="cod" />
+              <span>💵 Cash on Delivery (COD)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- COD Cash Tendered & Robot Change Calculation -->
+        <div id="cod-input-group" class="form-group hidden">
+          <label for="cash-given">Cash Given by Student (₹)</label>
+          <input type="number" id="cash-given" placeholder="e.g., 200" min="0" />
+          <p id="change-preview" class="change-text">Robot will return: <b>₹0</b></p>
+        </div>
+
+        <button id="checkout-btn" class="btn-primary" disabled>Book Robot Delivery</button>
+        <button id="cancel-btn" class="btn-danger hidden">✖ Cancel Active Order</button>
+
+        <div id="tracker-box" class="tracker-box hidden">
+          <div class="tracker-header">
+            <span id="assigned-bot-label">🤖 Robot</span>
+            <span id="tracker-status" class="status-pill">Preparing</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="tracker-message" class="tracker-msg"></p>
+          <button id="confirm-arrival-btn" class="btn-secondary hidden">Open Payment & Unlock</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>🤖 Robot Has Reached Your Room!</h3>
+      <p id="modal-order-info"></p>
+
+      <div id="qr-section" class="qr-box">
+        <p id="qr-title" class="qr-label">Scan QR on Robot Screen:</p>
+        <div class="fake-qr"><div class="qr-pattern"></div></div>
+        <p class="amount-due">Amount: <strong id="modal-amount">₹0</strong></p>
+      </div>
+
+      <div id="cod-section" class="cod-box hidden">
+        <div class="cod-icon">💵</div>
+        <p>Bill Amount: <strong id="cod-bill">₹0</strong></p>
+        <p>Cash Inserted: <strong id="cod-inserted">₹0</strong></p>
+        <p class="change-highlight">Robot Returns Change: <strong id="cod-change">₹0</strong></p>
+      </div>
+
+      <div id="payment-success" class="success-box hidden">
+        ✅ <strong>Payment Successful!</strong> Compartment unlocked. Enjoy your order!
+      </div>
+
+      <div class="modal-actions">
+        <button id="complete-payment-btn" class="btn-primary">Confirm Payment</button>
+        <button id="close-modal-btn" class="btn-outline hidden">Done & Free Robot</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
