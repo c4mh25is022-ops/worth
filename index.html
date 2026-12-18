@@ -1,308 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusBot – Autonomous Campus Delivery</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediQueue skin and hair specialist directory and demo appointment booking website.">
+  <title>MediQueue | Skin & Hair Care</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <span class="logo-icon">🤖</span>
+
+<header class="topbar">
+  <a class="brand" href="#home">Medi<span>Queue</span></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+    ☰
+  </button>
+
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#find">Find Doctors</a>
+    <a href="#booking">Book Appointment</a>
+    <a href="#myBookings">My Appointments</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="eyebrow">YOUR SKIN & HAIR CARE DIRECTORY</span>
+      <h1>Care for your skin.<br><span>Confidence for your hair.</span></h1>
+      <p>
+        Discover dermatology specialists at selected hospitals and clinics
+        across Karnataka.
+      </p>
+      <a class="button primary" href="#find">Explore Specialists</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-circle">MQ</div>
+      <div class="hero-small-card">Skin • Hair • Scalp</div>
+    </div>
+  </section>
+
+  <section class="quick-info">
+    <div><strong>4</strong><span>Locations</span></div>
+    <div><strong>Skin</strong><span>Dermatology</span></div>
+    <div><strong>Hair</strong><span>Scalp care</span></div>
+    <div><strong>24/7</strong><span>Browse directory</span></div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="section-title">
+      <span class="eyebrow">SPECIALIST DIRECTORY</span>
+      <h2>Find a Doctor</h2>
+      <p>Choose your location and explore available directory listings.</p>
+    </div>
+
+    <div class="filter-panel">
+      <div class="field">
+        <label for="cityFilter">1. Select city / area</label>
+        <select id="cityFilter">
+          <option value="">All locations</option>
+          <option value="Mysuru">Mysuru</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Mandya">Mandya region</option>
+          <option value="Nanjangud">Nanjangud</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="facilityFilter">2. Select hospital / clinic</label>
+        <select id="facilityFilter">
+          <option value="">All facilities</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="typeFilter">3. Facility type</label>
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option value="Hospital">Hospital</option>
+          <option value="Medical College">Medical College</option>
+          <option value="Clinic">Clinic</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="specialtyFilter">4. Speciality</label>
+        <select id="specialtyFilter">
+          <option value="">Skin and hair</option>
+          <option value="Skin">Skin</option>
+          <option value="Hair">Hair and scalp</option>
+        </select>
+      </div>
+
+      <div class="field search-field">
+        <label for="searchInput">Search</label>
+        <input id="searchInput" type="search"
+          placeholder="Doctor or hospital name">
+      </div>
+
+      <button class="button secondary" id="resetFilters" type="button">
+        Reset filters
+      </button>
+    </div>
+
+    <div class="directory-heading">
+      <p id="resultCount">Loading doctors...</p>
+      <span class="small-muted">Directory information should be confirmed with the facility.</span>
+    </div>
+
+    <div class="doctor-grid" id="doctorList"></div>
+
+    <div class="empty-state hidden" id="emptyMessage">
+      <div class="empty-icon">⌕</div>
+      <h3>No verified doctor listings found</h3>
+      <p id="emptyText"></p>
+      <button class="button secondary" id="showMysuru" type="button">
+        Explore Mysuru specialists
+      </button>
+    </div>
+  </section>
+
+  <section class="location-note">
+    <div>
+      <span class="eyebrow">NANJANGUD DIRECTORY</span>
+      <h2>Looking for a dermatologist in Nanjangud?</h2>
+      <p>
+        A local dermatologist roster has not yet been verified for this directory.
+        We do not assign doctors from Mysuru to Nanjangud facilities.
+      </p>
+    </div>
+    <a class="button light-button" href="#find" id="mysuruLink">View Mysuru listings</a>
+  </section>
+
+  <section class="section booking-section" id="booking">
+    <div class="section-title">
+      <span class="eyebrow">DEMO APPOINTMENT SYSTEM</span>
+      <h2>Request an Appointment</h2>
+      <p>Submit a sample booking request using the demo slots.</p>
+    </div>
+
+    <form id="bookingForm" class="booking-card">
+      <div class="form-section-title">
+        <span>01</span>
         <div>
-          <h1>CampusBot</h1>
-          <p>Automated Delivery • 20 Named Robots</p>
+          <h3>Doctor information</h3>
+          <p>Select a doctor from the directory.</p>
         </div>
       </div>
-      <div class="fleet-badges">
-        <span class="badge badge-slot" id="active-slot-badge">Slot: Checking...</span>
-        <span class="badge badge-idle">Idle: <b id="idle-count">20</b></span>
-        <span class="badge badge-active">Active: <b id="active-count">0</b></span>
+
+      <div class="field">
+        <label for="selectedDoctor">Doctor and hospital *</label>
+        <select id="selectedDoctor" required>
+          <option value="">Select a doctor</option>
+        </select>
       </div>
+
+      <div id="selectedDoctorInfo" class="selected-doctor-info hidden"></div>
+
+      <div class="form-section-title">
+        <span>02</span>
+        <div>
+          <h3>Patient information</h3>
+          <p>Enter the minimum information needed for this demo.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="patientName">Patient name *</label>
+          <input id="patientName" type="text" maxlength="70"
+            placeholder="Enter patient name" required>
+        </div>
+
+        <div class="field">
+          <label for="patientAge">Age *</label>
+          <input id="patientAge" type="number" min="1" max="120"
+            placeholder="Enter age" required>
+        </div>
+
+        <div class="field">
+          <label for="patientPhone">Phone number *</label>
+          <input id="patientPhone" type="tel" inputmode="numeric"
+            pattern="[0-9]{10}" maxlength="10"
+            placeholder="10-digit number" required>
+        </div>
+
+        <div class="field">
+          <label for="concern">Reason for visit</label>
+          <select id="concern">
+            <option value="">Prefer not to say</option>
+            <option>Skin concern</option>
+            <option>Hair or scalp concern</option>
+            <option>Other dermatology concern</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">
+        <span>03</span>
+        <div>
+          <h3>Choose a date and time</h3>
+          <p>These are sample slots for demonstration only.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="appointmentDate">Appointment date *</label>
+          <input id="appointmentDate" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>Available demo time slots *</label>
+          <div id="slotList" class="slot-list">
+            <p class="small-muted">Select a doctor and date first.</p>
+          </div>
+          <input type="hidden" id="selectedTime" required>
+        </div>
+      </div>
+
+      <div class="demo-warning">
+        <strong>Demo booking only:</strong> A slot selected here is not
+        confirmed by the hospital. This website does not access hospital
+        calendars or reserve real appointments.
+      </div>
+
+      <label class="consent-line">
+        <input type="checkbox" id="demoConsent" required>
+        I understand that this is a demonstration and my booking is stored
+        only in this browser.
+      </label>
+
+      <button class="button primary full-width" type="submit">
+        Submit Demo Booking
+      </button>
+    </form>
+  </section>
+
+  <section class="section appointments-section" id="myBookings">
+    <div class="section-title">
+      <span class="eyebrow">BOOKING HISTORY</span>
+      <h2>My Appointments</h2>
+      <p>View or cancel demo requests saved in this browser.</p>
     </div>
-  </header>
+    <div id="appointmentList" class="appointment-grid"></div>
+  </section>
 
-  <main class="container main-grid">
-    <!-- LEFT COLUMN: Student Profile, Stores, Fleet & Animation -->
-    <section class="left-col">
-
-      <!-- Student Details & Validation Card -->
-      <div class="card">
-        <div class="card-header">
-          <h2>🎓 Student / Staff Verification</h2>
-          <span class="rule-pill">Rooms: 100 – 450 | No MBA/MCA | No Library Inside</span>
-        </div>
-        <div class="student-form-grid">
-          <div class="form-group">
-            <label for="student-name">Student / Staff Name</label>
-            <input type="text" id="student-name" placeholder="e.g., Rahul Sharma" />
-          </div>
-          <div class="form-group">
-            <label for="student-usn">USN / Staff ID</label>
-            <input type="text" id="student-usn" placeholder="e.g., 1RV23CS045" />
-          </div>
-          <div class="form-group">
-            <label for="student-gender">Avatar</label>
-            <select id="student-gender">
-              <option value="boy">👦 Boy Student</option>
-              <option value="girl">👧 Girl Student</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="student-dept">Department</label>
-            <select id="student-dept">
-              <option value="CSE">Computer Science (CSE)</option>
-              <option value="ECE">Electronics (ECE)</option>
-              <option value="ME">Mechanical (ME)</option>
-              <option value="CIVIL">Civil Engineering</option>
-              <option value="LIBRARY">Library (Staff/User)</option>
-              <option value="MBA">MBA (NOT ALLOWED)</option>
-              <option value="MCA">MCA (NOT ALLOWED)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="room-number">Room Number (100 – 450)</label>
-            <input type="number" id="room-number" min="100" max="450" placeholder="e.g., 204" value="204" />
-          </div>
-          <div class="form-group">
-            <label for="time-slot">Allowed Ordering Slot (9 AM – 4 PM)</label>
-            <select id="time-slot">
-              <option value="before">Before Morning Classes (8:15 – 9:00 AM)</option>
-              <option value="break" selected>Short Break Time (10:45 – 11:15 AM)</option>
-              <option value="lunch">Lunch Time (12:45 – 1:45 PM)</option>
-              <option value="after">After College Hours (4:00 – 5:00 PM)</option>
-              <option value="class">During Class Hours (BLOCKED)</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="access-warning" class="alert-box hidden"></div>
-      </div>
-
-      <!-- Store Navigation Tabs -->
-      <div class="tabs">
-        <button class="tab-btn active" data-store="food">🍱 Annapurna Canteen</button>
-        <button class="tab-btn" data-store="stationery">✏️ Vidya Stationery Mart</button>
-        <button class="tab-btn" data-store="xerox">📄 Campus Print Hub (Xerox)</button>
-      </div>
-
-      <!-- FOOD SECTION: 4 Scrollable Columns -->
-      <div id="store-food" class="store-panel card">
-        <div class="card-header">
-          <h2>Annapurna Canteen — Menu</h2>
-          <span class="subtext">Scroll inside each column to view all items</span>
-        </div>
-        <div class="food-columns">
-          <div class="food-col">
-            <h3>🌅 Breakfast</h3>
-            <div class="scroll-list" id="col-breakfast"></div>
-          </div>
-          <div class="food-col">
-            <h3>🍛 Lunch (₹70–₹100)</h3>
-            <div class="scroll-list" id="col-lunch"></div>
-          </div>
-          <div class="food-col">
-            <h3>☕ Tea, Coffee & Juices</h3>
-            <div class="scroll-list" id="col-drinks"></div>
-          </div>
-          <div class="food-col">
-            <h3>🍟 Snacks (Custom Sauce)</h3>
-            <div class="scroll-list" id="col-snacks"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STATIONERY SECTION -->
-      <div id="store-stationery" class="store-panel card hidden">
-        <div class="card-header">
-          <h2>Vidya Stationery Mart</h2>
-          <span class="subtext">Notebooks, Pencils, Glass & Buffer Sheets</span>
-        </div>
-        <div id="stationery-grid" class="catalog-grid"></div>
-      </div>
-
-      <!-- XEROX SECTION -->
-      <div id="store-xerox" class="store-panel card hidden">
-        <div class="card-header">
-          <h2>Campus Print Hub (Xerox & Binding)</h2>
-          <span class="subtext">Specify Front-to-Back & Number of Copies</span>
-        </div>
-        <div class="xerox-custom-box">
-          <div class="form-group">
-            <label for="xerox-type">Print / Copy Type</label>
-            <select id="xerox-type">
-              <option value="bw">Black & White Photocopy (₹2/page)</option>
-              <option value="color">Color Printout (₹10/page)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="xerox-side">Side Option</label>
-            <select id="xerox-side">
-              <option value="Front & Back">Front and Back (Duplex)</option>
-              <option value="Single Sided">Single Sided</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="xerox-copies">Number of Copies</label>
-            <input type="number" id="xerox-copies" min="1" value="2" />
-          </div>
-          <div class="form-group">
-            <label>&nbsp;</label>
-            <button id="add-xerox-btn" class="btn-primary">+ Add Xerox Order</button>
-          </div>
-        </div>
-        <div id="xerox-grid" class="catalog-grid"></div>
-      </div>
-
-      <!-- Visual Delivery Animation & Live Robot Location -->
-      <div class="card">
-        <div class="card-header">
-          <h2>📍 Live Robot Delivery Tracker</h2>
-          <span class="subtext" id="live-location-text">No active delivery</span>
-        </div>
-        <div class="campus-track">
-          <div class="track-line"></div>
-          <div class="track-stop" style="left: 0%;">
-            <span class="stop-dot"></span>
-            <small>Campus Gate</small>
-          </div>
-          <div class="track-stop" style="left: 33%;">
-            <span class="stop-dot"></span>
-            <small>Entering College</small>
-          </div>
-          <div class="track-stop" style="left: 66%;">
-            <span class="stop-dot"></span>
-            <small>Corridor</small>
-          </div>
-          <div class="track-stop" style="left: 96%;">
-            <span class="stop-dot"></span>
-            <small>Classroom</small>
-          </div>
-          <div id="animated-robot" class="moving-robot" style="left: 0%;">🤖</div>
-        </div>
-      </div>
-
-      <!-- 20 Named Robots Fleet Grid -->
-      <div class="card">
-        <div class="card-header">
-          <h2>🤖 20 Named Delivery Robots</h2>
-          <span class="subtext">Section-allocated autonomous fleet</span>
-        </div>
-        <div id="fleet-grid" class="fleet-grid"></div>
-      </div>
-    </section>
-
-    <!-- RIGHT COLUMN: Cart, Payment & Dispatch -->
-    <aside class="right-col">
-      <div class="card sticky-card">
-        <div class="student-badge-preview" id="student-preview">
-          <span id="preview-avatar" class="avatar-icon">👦</span>
-          <div>
-            <strong id="preview-name">Guest Student</strong>
-            <p id="preview-meta">CSE • Room 204</p>
-          </div>
-        </div>
-
-        <h2 style="margin-top:12px;">Your Order Bag (<span id="cart-count">0</span> items)</h2>
-
-        <div id="rule-banner" class="rule-banner rule-neutral">
-          Add at least <b>2 items</b> to dispatch a robot. Single-item orders must be collected from the corridor counter.
-        </div>
-
-        <ul id="cart-items" class="cart-items">
-          <li class="empty-cart">Your bag is empty.</li>
-        </ul>
-
-        <div class="cart-summary">
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <span id="subtotal">₹0</span>
-          </div>
-          <div class="summary-row">
-            <span>Robot Delivery</span>
-            <span class="free-tag">FREE</span>
-          </div>
-          <div class="summary-row total-row">
-            <span>Total Payable</span>
-            <span id="total-price">₹0</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Payment Method</label>
-          <div class="payment-options">
-            <label class="radio-card">
-              <input type="radio" name="payment" value="upi" checked />
-              <span>📱 UPI (Robot QR Scanner)</span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="payment" value="phonepe" />
-              <span>🟣 PhonePe</span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="payment" value="cod" />
-              <span>💵 Cash on Delivery (COD)</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- COD Cash Tendered & Robot Change Calculation -->
-        <div id="cod-input-group" class="form-group hidden">
-          <label for="cash-given">Cash Given by Student (₹)</label>
-          <input type="number" id="cash-given" placeholder="e.g., 200" min="0" />
-          <p id="change-preview" class="change-text">Robot will return: <b>₹0</b></p>
-        </div>
-
-        <button id="checkout-btn" class="btn-primary" disabled>Book Robot Delivery</button>
-        <button id="cancel-btn" class="btn-danger hidden">✖ Cancel Active Order</button>
-
-        <div id="tracker-box" class="tracker-box hidden">
-          <div class="tracker-header">
-            <span id="assigned-bot-label">🤖 Robot</span>
-            <span id="tracker-status" class="status-pill">Preparing</span>
-          </div>
-          <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-          <p id="tracker-message" class="tracker-msg"></p>
-          <button id="confirm-arrival-btn" class="btn-secondary hidden">Open Payment & Unlock</button>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Payment Modal -->
-  <div id="payment-modal" class="modal hidden">
-    <div class="modal-content">
-      <h3>🤖 Robot Has Reached Your Room!</h3>
-      <p id="modal-order-info"></p>
-
-      <div id="qr-section" class="qr-box">
-        <p id="qr-title" class="qr-label">Scan QR on Robot Screen:</p>
-        <div class="fake-qr"><div class="qr-pattern"></div></div>
-        <p class="amount-due">Amount: <strong id="modal-amount">₹0</strong></p>
-      </div>
-
-      <div id="cod-section" class="cod-box hidden">
-        <div class="cod-icon">💵</div>
-        <p>Bill Amount: <strong id="cod-bill">₹0</strong></p>
-        <p>Cash Inserted: <strong id="cod-inserted">₹0</strong></p>
-        <p class="change-highlight">Robot Returns Change: <strong id="cod-change">₹0</strong></p>
-      </div>
-
-      <div id="payment-success" class="success-box hidden">
-        ✅ <strong>Payment Successful!</strong> Compartment unlocked. Enjoy your order!
-      </div>
-
-      <div class="modal-actions">
-        <button id="complete-payment-btn" class="btn-primary">Confirm Payment</button>
-        <button id="close-modal-btn" class="btn-outline hidden">Done & Free Robot</button>
-      </div>
+  <section class="how-section">
+    <div class="section-title">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>Four Simple Steps</h2>
     </div>
+    <div class="steps-grid">
+      <div class="step-card"><span>01</span><h3>Choose location</h3><p>Select your city or area.</p></div>
+      <div class="step-card"><span>02</span><h3>Find a specialist</h3><p>Browse the doctor directory.</p></div>
+      <div class="step-card"><span>03</span><h3>Choose a demo slot</h3><p>Select a date and sample time.</p></div>
+      <div class="step-card"><span>04</span><h3>Get your reference</h3><p>Receive a demo appointment ID.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#home">Medi<span>Queue</span></a>
+  <p>Skin and hair specialist directory demonstration.</p>
+  <p class="footer-disclaimer">
+    MediQueue is not a hospital or medical provider. Doctor details, services
+    and schedules can change. Confirm directly with the facility.
+  </p>
+  <p>© 2026 MediQueue</p>
+</footer>
+
+<!-- Doctor profile modal -->
+<div class="modal hidden" id="profileModal" role="dialog"
+  aria-modal="true" aria-labelledby="profileName">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+    <div id="profileContent"></div>
   </div>
+</div>
 
-  <script src="app.js"></script>
+<!-- Booking confirmation modal -->
+<div class="modal hidden" id="confirmationModal" role="dialog"
+  aria-modal="true" aria-labelledby="confirmationTitle">
+  <div class="modal-card confirmation-card">
+    <button class="modal-close" id="closeConfirmation" aria-label="Close">&times;</button>
+    <div class="success-mark">✓</div>
+    <h2 id="confirmationTitle">Demo request saved!</h2>
+    <p>Your request has been stored in this browser only.</p>
+    <div id="confirmationDetails"></div>
+    <button class="button primary full-width" id="confirmationDone">Done</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>

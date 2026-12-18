@@ -1,447 +1,960 @@
-// Named 20-Robot Fleet
-const robotNames = [
-  "Arjun", "Meera", "Vayu", "Tara", "Kiran", "Nila",
-  "Rohan", "Diya", "Aarav", "Sia", "Vikram", "Ananya", "Dev",
-  "Kabir", "Maya", "Zara", "Ishaan", "Neha", "Vivaan", "Riya"
+
+"use strict";
+
+/*
+  MEDIQUEUE - DEMONSTRATION WEBSITE
+
+  Appointment data is stored in this browser's localStorage.
+  The demo does not connect to hospital appointment systems.
+*/
+
+const doctors = [
+  // MYSURU - JSS HOSPITAL
+  {
+    id: 1,
+    name: "Dr. Kanthraj G. R.",
+    qualification: "MBBS, MD",
+    role: "Professor and Head of Department",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "https://jsshospital.in/doctors/dr-kanthraj-g-r/",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "Psoriasis, pigmentary disorders and contact dermatitis."
+  },
+  {
+    id: 2,
+    name: "Dr. Veeranna S",
+    qualification: "MBBS, MD",
+    role: "Professor",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "https://jsshospital.in/doctors/dr-veeranna-s/",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "Clinical dermatology and dermatopathology."
+  },
+  {
+    id: 3,
+    name: "Dr. Ashwini P. K.",
+    qualification: "MBBS, MD, FRGUHS",
+    role: "Associate Professor",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "https://jsshospital.in/doctors/dr-ashwini-p-k/",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "Clinical dermatology and dermatosurgery."
+  },
+  {
+    id: 4,
+    name: "Dr. Ranugha P. S. S.",
+    qualification: "MD (DVL), DNB (DVL)",
+    role: "Assistant Professor",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "See hospital department profile."
+  },
+  {
+    id: 5,
+    name: "Dr. Chethana S. G.",
+    qualification: "MBBS, MD",
+    role: "Assistant Professor",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "See hospital department profile."
+  },
+  {
+    id: 6,
+    name: "Dr. Vinutha Rangappa",
+    qualification: "MBBS, MD (DVL)",
+    role: "Assistant Professor",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "See hospital department profile."
+  },
+  {
+    id: 7,
+    name: "Dr. Ashwini S",
+    qualification: "MBBS, MD",
+    role: "Senior Resident",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "https://jsshospital.in/doctors/dr-ashwini-s/",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "Clinical and aesthetic dermatology."
+  },
+  {
+    id: 8,
+    name: "Dr. Srilakshmi N",
+    qualification: "MBBS, MD DVL, DNB",
+    role: "Senior Resident",
+    city: "Mysuru",
+    facility: "JSS Hospital",
+    type: "Hospital",
+    profile: "",
+    department: "https://jsshospital.in/specialities/dermatology-venereology-leprosy/",
+    interests: "See hospital department profile."
+  },
+
+  // MYSURU - MANIPAL HOSPITAL
+  {
+    id: 9,
+    name: "Dr. Ravi S",
+    qualification: "MBBS, DDVL",
+    role: "Consultant Dermatology and Cosmetology",
+    city: "Mysuru",
+    facility: "Manipal Hospital Mysuru",
+    type: "Hospital",
+    profile: "https://www.manipalhospitals.com/mysore/doctors/dr-ravi-s-consultant-dermatology-and-cosmetology/",
+    department: "https://www.manipalhospitals.com/mysore/",
+    interests: "Hospital profile lists acne, acne scars, hair loss, melasma and psoriasis."
+  },
+
+  // BENGALURU - MANIPAL OLD AIRPORT ROAD
+  {
+    id: 10,
+    name: "Dr. Sachith Abraham",
+    qualification: "MBBS, MD",
+    role: "HOD and Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "https://www.manipalhospitals.com/oldairportroad/doctors/dr-sachith-abraham-consultant-dermatology/",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "Dermatology, laser treatments and pigmentation."
+  },
+  {
+    id: 11,
+    name: "Dr. Aruna Kumar",
+    qualification: "See hospital directory",
+    role: "Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 12,
+    name: "Dr. Kanchan Topgi",
+    qualification: "See hospital directory",
+    role: "Consultant, Aesthetic Dermatology",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "Aesthetic dermatology."
+  },
+  {
+    id: 13,
+    name: "Dr. Manasa Hegde",
+    qualification: "See hospital directory",
+    role: "Associate Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 14,
+    name: "Dr. Mukesh Ramnane",
+    qualification: "MBBS, DVD, MD Skin and STD",
+    role: "Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "https://www.manipalhospitals.com/oldairportroad/doctors/dr-mukesh-ramnane-consultant-dermatology/",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "See hospital profile for further details."
+  },
+  {
+    id: 15,
+    name: "Dr. Mukta Sachdev",
+    qualification: "MBBS, MD, DPD (UK), DD (UK), FCD (USA)",
+    role: "Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "https://www.manipalhospitals.com/oldairportroad/doctors/dr-mukta-sachdev-consultant-dermatology/",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "See hospital profile for further details."
+  },
+  {
+    id: 16,
+    name: "Dr. Ninon Patrao",
+    qualification: "See hospital directory",
+    role: "Consultant",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Old Airport Road",
+    type: "Hospital",
+    profile: "https://www.manipalhospitals.com/oldairportroad/doctors/dr-ninon-patrao-dermatology/",
+    department: "https://www.manipalhospitals.com/oldairportroad/specialities/dermatology/",
+    interests: "Hospital profile includes hair loss and other dermatology services."
+  },
+
+  // BENGALURU - MANIPAL HEBBAL
+  {
+    id: 17,
+    name: "Dr. Aradhana Sood",
+    qualification: "See hospital directory",
+    role: "Consultant Dermatology and Cosmetology",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Hebbal",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/hebbal/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 18,
+    name: "Dr. Kiran Kumar Kattishettar",
+    qualification: "See hospital directory",
+    role: "Consultant Dermatologist",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Hebbal",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/hebbal/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 19,
+    name: "Dr. Kisalay Saurav Jha",
+    qualification: "See hospital directory",
+    role: "Consultant Dermatology and Cosmetology",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Hebbal",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/hebbal/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 20,
+    name: "Dr. Priyadarshini M",
+    qualification: "See hospital directory",
+    role: "Consultant Dermatologist",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Hebbal",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/hebbal/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+  {
+    id: 21,
+    name: "Dr. Tejaswini Acharya",
+    qualification: "See hospital directory",
+    role: "Consultant Dermatology",
+    city: "Bengaluru",
+    facility: "Manipal Hospital Hebbal",
+    type: "Hospital",
+    profile: "",
+    department: "https://www.manipalhospitals.com/hebbal/specialities/dermatology/",
+    interests: "Listed in the hospital Dermatology department."
+  },
+
+  // BENGALURU - MANIPAL JAYANAGAR
+  {
+    id: 22,
+    name: "Dr. Anupama M.P.",
+    qualification: "MBBS, MD, DNB Dermatology",
+    role: "Dermatologist",
+    city: "Bengaluru",
+    facility: "Manipal Clinic Jayanagar",
+    type: "Clinic",
+    profile: "",
+    department: "https://www.manipalhospitals.com/clinics-jayanagar/",
+    interests: "Listed for Dermatology services at this clinic."
+  },
+  {
+    id: 23,
+    name: "Dr. Deepak Devakar",
+    qualification: "MBBS, DDVL",
+    role: "Dermatologist",
+    city: "Bengaluru",
+    facility: "Manipal Clinic Jayanagar",
+    type: "Clinic",
+    profile: "",
+    department: "https://www.manipalhospitals.com/clinics-jayanagar/",
+    interests: "Listed for Dermatology services at this clinic."
+  },
+
+  // MANDYA
+  {
+    id: 24,
+    name: "Dr. Mohan Kumar",
+    qualification: "MBBS, MD",
+    role: "Consultant Dermatologist",
+    city: "Mandya",
+    facility: "DRM Multispeciality Hospital",
+    type: "Hospital",
+    profile: "https://www.drmmandya.com/doctors.php",
+    department: "https://www.drmmandya.com/department.php?s=dermatology",
+    interests: "The hospital Dermatology department covers skin, hair and nail concerns."
+  },
+  {
+    id: 25,
+    name: "Dr. Yogesh D",
+    qualification: "MBBS, MD",
+    role: "Professor and HOD",
+    city: "Mandya",
+    facility: "Adichunchanagiri Institute of Medical Sciences, B.G. Nagara",
+    type: "Medical College",
+    profile: "",
+    department: "https://bgsaims.edu.in/nmc-staff-list-aims/faculty-department-of-dermatology/",
+    interests: "Listed in the institute Dermatology faculty directory."
+  },
+  {
+    id: 26,
+    name: "Dr. Shradha Gurudev",
+    qualification: "MBBS, MD, DNB",
+    role: "Assistant Professor",
+    city: "Mandya",
+    facility: "Adichunchanagiri Institute of Medical Sciences, B.G. Nagara",
+    type: "Medical College",
+    profile: "",
+    department: "https://bgsaims.edu.in/nmc-staff-list-aims/faculty-department-of-dermatology/",
+    interests: "Listed in the institute Dermatology faculty directory."
+  },
+  {
+    id: 27,
+    name: "Dr. Umashankar N.P.",
+    qualification: "MBBS, DVD",
+    role: "Senior Resident",
+    city: "Mandya",
+    facility: "Adichunchanagiri Institute of Medical Sciences, B.G. Nagara",
+    type: "Medical College",
+    profile: "",
+    department: "https://bgsaims.edu.in/nmc-staff-list-aims/faculty-department-of-dermatology/",
+    interests: "Listed in the institute Dermatology faculty directory."
+  },
+  {
+    id: 28,
+    name: "Dr. Rahul H.V.",
+    qualification: "MBBS, MD",
+    role: "Senior Resident",
+    city: "Mandya",
+    facility: "Adichunchanagiri Institute of Medical Sciences, B.G. Nagara",
+    type: "Medical College",
+    profile: "",
+    department: "https://bgsaims.edu.in/nmc-staff-list-aims/faculty-department-of-dermatology/",
+    interests: "Listed in the institute Dermatology faculty directory."
+  }
 ];
 
-const robots = robotNames.map((name, idx) => ({
-  id: `BOT-${String(idx + 1).padStart(2, "0")}`,
-  name,
-  section: idx < 6 ? "xerox" : idx < 13 ? "stationery" : "food",
-  status: "idle"
-}));
+// A dermatologist may assess skin, hair and scalp concerns.
+// This filter reflects the department's broad service category,
+// not a claim that each doctor has a separate hair-specialist qualification.
 
-// Food Menu organized in 4 scrollable columns
-const foodData = {
-  breakfast: [
-    { id: "b1", name: "Idli (2 pcs)", desc: "Soft idli + sambar & chutney", price: 35, icon: "⚪" },
-    { id: "b2", name: "Masala Dosa", desc: "Crispy dosa with aloo palya", price: 50, icon: "🥞" },
-    { id: "b3", name: "Plain Dosa", desc: "Golden roast with chutney", price: 40, icon: "🫓" },
-    { id: "b4", name: "Puri Sagu", desc: "3 fluffy puris + veg sagu", price: 45, icon: "🍛" },
-    { id: "b5", name: "Vada (2 pcs)", desc: "Crispy medu vada", price: 35, icon: "🍩" },
-    { id: "b6", name: "Upma / Khara Bath", desc: "Hot rava upma", price: 30, icon: "🥣" }
-  ],
-  lunch: [
-    { id: "l1", name: "Rice & Sambar", desc: "Budget student meal", price: 70, icon: "🍚" },
-    { id: "l2", name: "Chapati Meal (3 pcs)", desc: "With veg curry & dal", price: 75, icon: "🫓" },
-    { id: "l3", name: "Parotta Curry (2 pcs)", desc: "Kerala parotta + kurma", price: 85, icon: "🥘" },
-    { id: "l4", name: "South Mini Meals", desc: "Rice, sambar, rasam, curd", price: 100, icon: "🍱" },
-    { id: "l5", name: "Veg Fried Rice", desc: "Served with raitha", price: 80, icon: "🍛" }
-  ],
-  drinks: [
-    { id: "d1", name: "Masala Tea", desc: "Hot elaichi chai", price: 15, icon: "🍵" },
-    { id: "d2", name: "Filter Coffee", desc: "South Indian coffee", price: 20, icon: "☕" },
-    { id: "d3", name: "Cold Coffee", desc: "Chilled 250ml cup", price: 40, icon: "🥤" },
-    { id: "d4", name: "Mosambi Juice", desc: "Fresh sweet lime juice", price: 35, icon: "🍊" },
-    { id: "d5", name: "Watermelon Juice", desc: "Chilled & refreshing", price: 30, icon: "🍉" }
-  ],
-  snacks: [
-    { id: "s1", name: "Gobi Manchurian", desc: "Crispy cauliflower dry", price: 55, icon: "🥦", sauce: true },
-    { id: "s2", name: "Veg Noodles", desc: "Street-style hakka noodles", price: 60, icon: "🍜", sauce: true },
-    { id: "s3", name: "Samosa (2 pcs)", desc: "Hot potato samosa", price: 25, icon: "🥟", sauce: true },
-    { id: "s4", name: "Veg Momos (6 pcs)", desc: "Steamed dumplings", price: 50, icon: "🥟", sauce: true },
-    { id: "s5", name: "French Fries", desc: "Salted crispy fries", price: 45, icon: "🍟", sauce: true }
-  ]
-};
+const STORAGE_KEY = "mediqueue_demo_appointments_v1";
 
-// Stationery Store
-const stationeryItems = [
-  { id: "st1", name: "A4 Notebook (100 pages)", desc: "Single line ruled", price: 45, icon: "📘" },
-  { id: "st2", name: "A4 Notebook (200 pages)", desc: "Unruled / Ruled", price: 75, icon: "📒" },
-  { id: "st3", name: "Short Book (50 pages)", desc: "Handy pocket size", price: 20, icon: "📓" },
-  { id: "st4", name: "Long Size Notebook", desc: "172 pages standard", price: 60, icon: "📕" },
-  { id: "st5", name: "Pencil (Black)", desc: "HB dark graphite", price: 10, icon: "✏️" },
-  { id: "st6", name: "Pencil (Blue)", desc: "Checking / diagrams", price: 12, icon: "🔵" },
-  { id: "st7", name: "Pencil (Red)", desc: "Highlighting / margins", price: 12, icon: "🔴" },
-  { id: "st8", name: "Glass Sheets (5 pcs)", desc: "For project report covers", price: 30, icon: "🪟" },
-  { id: "st9", name: "Buffer Sheets (10 pcs)", desc: "Thick report divider sheets", price: 25, icon: "📄" }
+const cityFilter = document.getElementById("cityFilter");
+const facilityFilter = document.getElementById("facilityFilter");
+const typeFilter = document.getElementById("typeFilter");
+const specialtyFilter = document.getElementById("specialtyFilter");
+const searchInput = document.getElementById("searchInput");
+
+const doctorList = document.getElementById("doctorList");
+const resultCount = document.getElementById("resultCount");
+const emptyMessage = document.getElementById("emptyMessage");
+const emptyText = document.getElementById("emptyText");
+
+const selectedDoctor = document.getElementById("selectedDoctor");
+const selectedDoctorInfo = document.getElementById("selectedDoctorInfo");
+const appointmentDate = document.getElementById("appointmentDate");
+const slotList = document.getElementById("slotList");
+const selectedTime = document.getElementById("selectedTime");
+
+const bookingForm = document.getElementById("bookingForm");
+const appointmentList = document.getElementById("appointmentList");
+
+const profileModal = document.getElementById("profileModal");
+const profileContent = document.getElementById("profileContent");
+
+const confirmationModal = document.getElementById("confirmationModal");
+const confirmationDetails = document.getElementById("confirmationDetails");
+
+const demoTimes = [
+  "09:00 AM",
+  "09:30 AM",
+  "10:00 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "11:30 AM",
+  "12:00 PM",
+  "02:00 PM",
+  "02:30 PM",
+  "03:00 PM",
+  "03:30 PM",
+  "04:00 PM"
 ];
 
-// Preset Xerox Items
-const xeroxPresets = [
-  { id: "x1", name: "Spiral Binding", desc: "Up to 100 pages + cover", price: 40, icon: "📚" },
-  { id: "x2", name: "Lab Record Sheet Pack", desc: "20 ruled/unruled sheets", price: 30, icon: "📝" }
-];
+// Safe text output for dynamically generated HTML
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
 
-let cart = [];
-let activeBot = null;
-let deliveryTimers = [];
+function initials(name) {
+  return name
+    .replace(/^Dr\.\s*/i, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join("");
+}
 
-// DOM References
-const studentName = document.getElementById("student-name");
-const studentUsn = document.getElementById("student-usn");
-const studentGender = document.getElementById("student-gender");
-const studentDept = document.getElementById("student-dept");
-const roomNumber = document.getElementById("room-number");
-const timeSlot = document.getElementById("time-slot");
-const accessWarning = document.getElementById("access-warning");
-const activeSlotBadge = document.getElementById("active-slot-badge");
+function getDoctor(id) {
+  return doctors.find(doctor => doctor.id === Number(id));
+}
 
-const previewAvatar = document.getElementById("preview-avatar");
-const previewName = document.getElementById("preview-name");
-const previewMeta = document.getElementById("preview-meta");
+function getAppointments() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(stored) ? stored : [];
+  } catch (error) {
+    return [];
+  }
+}
 
-const cartItemsEl = document.getElementById("cart-items");
-const cartCountEl = document.getElementById("cart-count");
-const subtotalEl = document.getElementById("subtotal");
-const totalPriceEl = document.getElementById("total-price");
-const ruleBanner = document.getElementById("rule-banner");
-const checkoutBtn = document.getElementById("checkout-btn");
-const cancelBtn = document.getElementById("cancel-btn");
+function saveAppointments(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
 
-const codInputGroup = document.getElementById("cod-input-group");
-const cashGivenInput = document.getElementById("cash-given");
-const changePreview = document.getElementById("change-preview");
+function getFacilityList() {
+  return [...new Set(
+    doctors
+      .filter(doctor => !cityFilter.value || doctor.city === cityFilter.value)
+      .filter(doctor => !typeFilter.value || doctor.type === typeFilter.value)
+      .map(doctor => doctor.facility)
+  )].sort();
+}
 
-const trackerBox = document.getElementById("tracker-box");
-const assignedBotLabel = document.getElementById("assigned-bot-label");
-const trackerStatus = document.getElementById("tracker-status");
-const progressFill = document.getElementById("progress-fill");
-const trackerMessage = document.getElementById("tracker-message");
-const confirmArrivalBtn = document.getElementById("confirm-arrival-btn");
-const liveLocationText = document.getElementById("live-location-text");
-const animatedRobot = document.getElementById("animated-robot");
+function updateFacilityOptions() {
+  const previous = facilityFilter.value;
+  const facilities = getFacilityList();
 
-const fleetGrid = document.getElementById("fleet-grid");
-const idleCountEl = document.getElementById("idle-count");
-const activeCountEl = document.getElementById("active-count");
+  facilityFilter.innerHTML = '<option value="">All facilities</option>';
 
-const paymentModal = document.getElementById("payment-modal");
-const qrSection = document.getElementById("qr-section");
-const qrTitle = document.getElementById("qr-title");
-const codSection = document.getElementById("cod-section");
-const modalAmount = document.getElementById("modal-amount");
-const codBill = document.getElementById("cod-bill");
-const codInserted = document.getElementById("cod-inserted");
-const codChange = document.getElementById("cod-change");
-const paymentSuccess = document.getElementById("payment-success");
-const completePaymentBtn = document.getElementById("complete-payment-btn");
-const closeModalBtn = document.getElementById("close-modal-btn");
-const modalOrderInfo = document.getElementById("modal-order-info");
+  facilities.forEach(facility => {
+    const option = document.createElement("option");
+    option.value = facility;
+    option.textContent = facility;
+    facilityFilter.appendChild(option);
+  });
 
-// Render Food Columns
-function renderFoodColumns() {
-  Object.keys(foodData).forEach((cat) => {
-    const container = document.getElementById(`col-${cat}`);
-    container.innerHTML = foodData[cat]
-      .map(
-        (item) => `
-      <div class="mini-item">
-        <div class="mini-top">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="mini-icon">${item.icon}</span>
-            <div class="mini-info">
-              <strong>${item.name}</strong>
-              <small>${item.desc}</small>
-            </div>
-          </div>
-          <span class="price">₹${item.price}</span>
-        </div>
-        <div class="mini-bottom">
-          ${
-            item.sauce
-              ? `<select class="sauce-select" id="sauce-${item.id}">
-                  <option value="With Sauce">With Sauce</option>
-                  <option value="Without Sauce">Without Sauce</option>
-                </select>`
-              : `<span></span>`
-          }
-          <button class="btn-add" onclick="addFood('${cat}','${item.id}')">+ Add</button>
-        </div>
-      </div>`
-      )
-      .join("");
+  if (facilities.includes(previous)) {
+    facilityFilter.value = previous;
+  }
+}
+
+function filteredDoctors() {
+  const search = searchInput.value.trim().toLowerCase();
+
+  return doctors.filter(doctor => {
+    const searchable = [
+      doctor.name,
+      doctor.qualification,
+      doctor.role,
+      doctor.facility,
+      doctor.city,
+      doctor.type,
+      doctor.interests
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = searchable.includes(search);
+    const matchesCity = !cityFilter.value || doctor.city === cityFilter.value;
+    const matchesFacility =
+      !facilityFilter.value || doctor.facility === facilityFilter.value;
+    const matchesType = !typeFilter.value || doctor.type === typeFilter.value;
+
+    // All listed doctors belong to dermatology departments.
+    // Hair is a broad service category; confirm individual services with the facility.
+    const matchesSpecialty =
+      !specialtyFilter.value ||
+      specialtyFilter.value === "Skin" ||
+      specialtyFilter.value === "Hair";
+
+    return matchesSearch && matchesCity &&
+      matchesFacility && matchesType && matchesSpecialty;
   });
 }
 
-function renderStationeryAndXerox() {
-  document.getElementById("stationery-grid").innerHTML = stationeryItems
-    .map(
-      (item) => `
-    <div class="product-card">
-      <div><div class="product-icon">${item.icon}</div><h3>${item.name}</h3><p>${item.desc}</p></div>
-      <div class="product-footer"><span class="price">₹${item.price}</span><button class="btn-add" onclick="addDirect('${item.id}','${item.name}',${item.price},'stationery')">+ Add</button></div>
-    </div>`
-    )
-    .join("");
+function renderDoctors() {
+  const list = filteredDoctors();
+  doctorList.innerHTML = "";
 
-  document.getElementById("xerox-grid").innerHTML = xeroxPresets
-    .map(
-      (item) => `
-    <div class="product-card">
-      <div><div class="product-icon">${item.icon}</div><h3>${item.name}</h3><p>${item.desc}</p></div>
-      <div class="product-footer"><span class="price">₹${item.price}</span><button class="btn-add" onclick="addDirect('${item.id}','${item.name}',${item.price},'xerox')">+ Add</button></div>
-    </div>`
-    )
-    .join("");
-}
+  resultCount.textContent = `${list.length} doctor listing(s) found`;
 
-function renderFleet() {
-  const idle = robots.filter((r) => r.status === "idle").length;
-  idleCountEl.textContent = idle;
-  activeCountEl.textContent = robots.length - idle;
-  fleetGrid.innerHTML = robots
-    .map(
-      (b) => `
-    <div class="bot-card ${b.status}">
-      <span class="bot-id">🤖 ${b.name}</span>
-      <span class="bot-sec">${b.id} • ${b.section.toUpperCase()}</span>
-      <span class="bot-status">${b.status === "idle" ? "AVAILABLE" : "DELIVERING"}</span>
-    </div>`
-    )
-    .join("");
-}
+  if (list.length === 0) {
+    doctorList.classList.add("hidden");
+    emptyMessage.classList.remove("hidden");
 
-// Add Items
-window.addFood = function (cat, id) {
-  const item = foodData[cat].find((i) => i.id === id);
-  const sauceEl = document.getElementById(`sauce-${id}`);
-  const finalName = sauceEl ? `${item.name} (${sauceEl.value})` : item.name;
-  addDirect(sauceEl ? `${id}-${sauceEl.value}` : id, finalName, item.price, "food");
-};
-
-window.addDirect = function (id, name, price, category) {
-  const existing = cart.find((c) => c.id === id);
-  if (existing) existing.qty += 1;
-  else cart.push({ id, name, price, category, qty: 1 });
-  validateAndUpdateUI();
-};
-
-document.getElementById("add-xerox-btn").addEventListener("click", () => {
-  const type = document.getElementById("xerox-type").value;
-  const side = document.getElementById("xerox-side").value;
-  const copies = parseInt(document.getElementById("xerox-copies").value, 10) || 1;
-  const unitPrice = type === "bw" ? 2 : 10;
-  const totalCost = unitPrice * copies * (side === "Front & Back" ? 2 : 1);
-  const label = `${type === "bw" ? "B&W" : "Color"} Xerox (${side}, ${copies} copies)`;
-  addDirect(`xr-${Date.now()}`, label, totalCost, "xerox");
-});
-
-window.changeQty = function (id, delta) {
-  const item = cart.find((c) => c.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) cart = cart.filter((c) => c.id !== id);
-  validateAndUpdateUI();
-};
-
-// Validation & UI Update
-function validateAndUpdateUI() {
-  const dept = studentDept.value;
-  const room = parseInt(roomNumber.value, 10);
-  const slot = timeSlot.value;
-
-  previewAvatar.textContent = studentGender.value === "girl" ? "👧" : "👦";
-  previewName.textContent = studentName.value.trim() || "Guest Student";
-  previewMeta.textContent = `${dept} • Room ${isNaN(room) ? "--" : room} ${studentUsn.value ? "• " + studentUsn.value : ""}`;
-  activeSlotBadge.textContent = `Slot: ${timeSlot.options[timeSlot.selectedIndex].text.split("(")[0].trim()}`;
-
-  let blockedReason = "";
-  if (dept === "MBA" || dept === "MCA") {
-    blockedReason = `⛔ ${dept} students are NOT allowed to book CampusBot deliveries.`;
-  } else if (dept === "LIBRARY") {
-    blockedReason = "⚠️ Delivery inside the Library is NOT ALLOWED. Please collect outside at the corridor.";
-  } else if (isNaN(room) || room < 100 || room > 450) {
-    blockedReason = "⚠️ Room number must be between 100 and 450.";
-  } else if (slot === "class") {
-    blockedReason = "⛔ Ordering is blocked during class hours! Select Break, Lunch, Before Class, or After College.";
-  }
-
-  if (blockedReason) {
-    accessWarning.textContent = blockedReason;
-    accessWarning.classList.remove("hidden");
-  } else {
-    accessWarning.classList.add("hidden");
-  }
-
-  const hardBlocked =
-    dept === "MBA" ||
-    dept === "MCA" ||
-    slot === "class" ||
-    isNaN(room) ||
-    room < 100 ||
-    room > 450;
-
-  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-  const totalAmount = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  cartCountEl.textContent = totalItems;
-  subtotalEl.textContent = `₹${totalAmount}`;
-  totalPriceEl.textContent = `₹${totalAmount}`;
-
-  if (cart.length === 0) {
-    cartItemsEl.innerHTML = `<li class="empty-cart">Your bag is empty.</li>`;
-    ruleBanner.className = "rule-banner rule-neutral";
-    ruleBanner.innerHTML = "Add at least <b>2 items</b> to dispatch a robot.";
-  } else {
-    cartItemsEl.innerHTML = cart
-      .map(
-        (i) => `
-      <li class="cart-item">
-        <div><strong>${i.name}</strong><br><small>₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</small></div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="changeQty('${i.id}',-1)">−</button>
-          <span>${i.qty}</span>
-          <button class="qty-btn" onclick="changeQty('${i.id}',1)">+</button>
-        </div>
-      </li>`
-      )
-      .join("");
-
-    if (totalItems === 1) {
-      ruleBanner.className = "rule-banner rule-warn";
-      ruleBanner.innerHTML = "<b>Single item not eligible.</b> Collect at corridor or add 1 more item.";
+    if (cityFilter.value === "Nanjangud") {
+      emptyText.textContent =
+        "No verified local dermatologist roster is currently listed for Nanjangud. Please check the facility directory or explore Mysuru listings separately.";
     } else {
-      ruleBanner.className = "rule-banner rule-ok";
-      ruleBanner.innerHTML = `✅ <b>${totalItems} items</b> ready for robot delivery.`;
+      emptyText.textContent =
+        "Try another city, hospital or search term.";
     }
-  }
-
-  const payMethod = document.querySelector('input[name="payment"]:checked').value;
-  codInputGroup.classList.toggle("hidden", payMethod !== "cod");
-  const cashGiven = parseInt(cashGivenInput.value, 10) || totalAmount;
-  const change = Math.max(0, cashGiven - totalAmount);
-  changePreview.innerHTML = `Robot will return: <b>₹${change}</b>`;
-
-  checkoutBtn.disabled = hardBlocked || totalItems < 2 || Boolean(activeBot);
-}
-
-function clearDeliveryTimers() {
-  deliveryTimers.forEach((t) => clearTimeout(t));
-  deliveryTimers = [];
-}
-
-// Dispatch Robot
-checkoutBtn.addEventListener("click", () => {
-  const room = roomNumber.value;
-  const totalAmount = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const payment = document.querySelector('input[name="payment"]:checked').value;
-  const cashGiven =
-    payment === "cod"
-      ? Math.max(totalAmount, parseInt(cashGivenInput.value, 10) || totalAmount)
-      : totalAmount;
-
-  let bot =
-    robots.find((r) => r.section === cart[0].category && r.status === "idle") ||
-    robots.find((r) => r.status === "idle");
-
-  if (!bot) {
-    alert("All 20 robots are currently busy!");
     return;
   }
 
-  bot.status = "busy";
-  activeBot = { bot, room, totalAmount, payment, cashGiven, change: cashGiven - totalAmount };
-  renderFleet();
-  cancelBtn.classList.remove("hidden");
-  trackerBox.classList.remove("hidden");
-  confirmArrivalBtn.classList.add("hidden");
-  assignedBotLabel.textContent = `🤖 ${bot.name} (${bot.id})`;
+  doctorList.classList.remove("hidden");
+  emptyMessage.classList.add("hidden");
 
-  const stages = [
-    { pos: "2%", pct: "15%", status: "Gate", msg: `${bot.name} is near the Campus Gate.` },
-    { pos: "34%", pct: "45%", status: "Entering", msg: `${bot.name} is entering the college building.` },
-    { pos: "66%", pct: "75%", status: "Corridor", msg: `${bot.name} is moving in the corridor near Room ${room}.` },
-    { pos: "96%", pct: "100%", status: "Arrived", msg: `${bot.name} has reached Room ${room}! Ready to collect delivery.` }
-  ];
+  list.forEach(doctor => {
+    const card = document.createElement("article");
+    card.className = "doctor-card";
 
-  stages.forEach((st, idx) => {
-    const t = setTimeout(() => {
-      animatedRobot.style.left = st.pos;
-      progressFill.style.width = st.pct;
-      trackerStatus.textContent = st.status;
-      trackerMessage.textContent = st.msg;
-      liveLocationText.textContent = st.msg;
-      if (idx === stages.length - 1) confirmArrivalBtn.classList.remove("hidden");
-    }, idx * 2000);
-    deliveryTimers.push(t);
+    card.innerHTML = `
+      <div class="doctor-avatar">${escapeHTML(initials(doctor.name))}</div>
+      <h3>${escapeHTML(doctor.name)}</h3>
+      <p class="facility-name">${escapeHTML(doctor.facility)}</p>
+      <p>${escapeHTML(doctor.city)} · ${escapeHTML(doctor.type)}</p>
+      <p><strong>Qualification:</strong> ${escapeHTML(doctor.qualification)}</p>
+      <p><strong>Position:</strong> ${escapeHTML(doctor.role)}</p>
+      <div class="doctor-tags">
+        <span class="tag">Dermatology</span>
+        <span class="tag">Skin</span>
+        <span class="tag">Hair / Scalp enquiries</span>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="profile-button"
+          data-profile="${doctor.id}">View Profile</button>
+        <button type="button" class="book-button"
+          data-book="${doctor.id}">Book Demo</button>
+      </div>
+    `;
+
+    doctorList.appendChild(card);
+  });
+}
+
+function renderDoctorOptions() {
+  selectedDoctor.innerHTML = '<option value="">Select a doctor</option>';
+
+  doctors.forEach(doctor => {
+    const option = document.createElement("option");
+    option.value = doctor.id;
+    option.textContent =
+      `${doctor.name} — ${doctor.facility}, ${doctor.city}`;
+    selectedDoctor.appendChild(option);
+  });
+}
+
+function showDoctorInfo() {
+  const doctor = getDoctor(selectedDoctor.value);
+
+  if (!doctor) {
+    selectedDoctorInfo.classList.add("hidden");
+    selectedDoctorInfo.innerHTML = "";
+    renderSlots();
+    return;
+  }
+
+  selectedDoctorInfo.innerHTML = `
+    <strong>${escapeHTML(doctor.name)}</strong><br>
+    ${escapeHTML(doctor.facility)} · ${escapeHTML(doctor.city)}<br>
+    <span class="small-muted">Sample booking only. Contact the facility to confirm.</span>
+  `;
+
+  selectedDoctorInfo.classList.remove("hidden");
+  renderSlots();
+}
+
+function getLocalDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function renderSlots() {
+  selectedTime.value = "";
+  slotList.innerHTML = "";
+
+  const doctor = getDoctor(selectedDoctor.value);
+  const date = appointmentDate.value;
+
+  if (!doctor || !date) {
+    slotList.innerHTML =
+      '<p class="small-muted">Select a doctor and date first.</p>';
+    return;
+  }
+
+  const appointments = getAppointments();
+
+  demoTimes.forEach(time => {
+    const alreadyBooked = appointments.some(item =>
+      item.doctorId === doctor.id &&
+      item.date === date &&
+      item.time === time &&
+      item.status === "Demo request saved"
+    );
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "slot-button";
+    button.textContent = time;
+    button.disabled = alreadyBooked;
+
+    if (alreadyBooked) {
+      button.title = "Already selected in this browser demo";
+    }
+
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".slot-button").forEach(slot => {
+        slot.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      selectedTime.value = time;
+    });
+
+    slotList.appendChild(button);
+  });
+}
+
+function openProfile(id) {
+  const doctor = getDoctor(id);
+  if (!doctor) return;
+
+  const officialLink = doctor.profile || doctor.department;
+  const linkLabel = doctor.profile
+    ? "Open individual hospital profile ↗"
+    : "Open hospital department directory ↗";
+
+  profileContent.innerHTML = `
+    <span class="eyebrow">DOCTOR DIRECTORY PROFILE</span>
+    <div class="profile-heading">
+      <div class="doctor-avatar">${escapeHTML(initials(doctor.name))}</div>
+      <div>
+        <h2 id="profileName">${escapeHTML(doctor.name)}</h2>
+        <p class="small-muted">${escapeHTML(doctor.role)}</p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <p><strong>Facility:</strong> ${escapeHTML(doctor.facility)}</p>
+      <p><strong>Location:</strong> ${escapeHTML(doctor.city)}</p>
+      <p><strong>Facility type:</strong> ${escapeHTML(doctor.type)}</p>
+      <p><strong>Qualification:</strong> ${escapeHTML(doctor.qualification)}</p>
+      <p><strong>Department:</strong> Dermatology</p>
+      <p><strong>Published profile information:</strong> ${escapeHTML(doctor.interests)}</p>
+      <p><strong>Hair and scalp services:</strong> Confirm the particular service with the hospital.</p>
+      <p class="small-muted">Experience, consultation fee, current availability and doctor photographs are not displayed unless verified by the official facility.</p>
+    </div>
+
+    <a class="official-link" href="${officialLink}"
+       target="_blank" rel="noopener noreferrer">${linkLabel}</a>
+
+    <button class="button primary full-width" id="profileBookButton"
+      type="button" style="margin-top:18px">Book Demo Appointment</button>
+  `;
+
+  profileModal.classList.remove("hidden");
+
+  document.getElementById("profileBookButton").addEventListener("click", () => {
+    closeProfile();
+    selectDoctorForBooking(doctor.id);
+  });
+}
+
+function closeProfile() {
+  profileModal.classList.add("hidden");
+}
+
+function selectDoctorForBooking(id) {
+  selectedDoctor.value = String(id);
+  showDoctorInfo();
+  document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+}
+
+function createAppointmentId() {
+  const randomPart = Math.floor(1000 + Math.random() * 9000);
+  return "MQ-" + Date.now().toString().slice(-7) + "-" + randomPart;
+}
+
+function openConfirmation(appointment) {
+  confirmationDetails.innerHTML = `
+    <div class="confirmation-details">
+      <p><strong>Appointment reference:</strong> ${escapeHTML(appointment.id)}</p>
+      <p><strong>Doctor:</strong> ${escapeHTML(appointment.doctorName)}</p>
+      <p><strong>Facility:</strong> ${escapeHTML(appointment.facility)}</p>
+      <p><strong>Patient:</strong> ${escapeHTML(appointment.patientName)}</p>
+      <p><strong>Date:</strong> ${escapeHTML(appointment.date)}</p>
+      <p><strong>Time:</strong> ${escapeHTML(appointment.time)}</p>
+      <p><strong>Status:</strong> Demo request saved</p>
+    </div>
+  `;
+
+  confirmationModal.classList.remove("hidden");
+}
+
+function renderAppointments() {
+  const appointments = getAppointments();
+  appointmentList.innerHTML = "";
+
+  if (appointments.length === 0) {
+    appointmentList.innerHTML = `
+      <div class="empty-appointments">
+        You have no saved demo appointments yet.
+      </div>
+    `;
+    return;
+  }
+
+  appointments.slice().reverse().forEach(appointment => {
+    const card = document.createElement("article");
+    card.className = "appointment-card";
+
+    const isActive = appointment.status === "Demo request saved";
+
+    card.innerHTML = `
+      <h3>${escapeHTML(appointment.doctorName)}</h3>
+      <p><strong>Reference:</strong> ${escapeHTML(appointment.id)}</p>
+      <p><strong>Facility:</strong> ${escapeHTML(appointment.facility)}</p>
+      <p><strong>Location:</strong> ${escapeHTML(appointment.city)}</p>
+      <p><strong>Patient:</strong> ${escapeHTML(appointment.patientName)}</p>
+      <p><strong>Age:</strong> ${escapeHTML(appointment.age)}</p>
+      <p><strong>Date:</strong> ${escapeHTML(appointment.date)}</p>
+      <p><strong>Time:</strong> ${escapeHTML(appointment.time)}</p>
+      <p><strong>Reason:</strong> ${escapeHTML(appointment.concern || "Not specified")}</p>
+      <span class="status-label">${escapeHTML(appointment.status)}</span>
+      ${isActive ? `
+        <button class="cancel-button" type="button"
+          data-cancel="${escapeHTML(appointment.id)}">Cancel Demo Request</button>
+      ` : ""}
+    `;
+
+    appointmentList.appendChild(card);
+  });
+}
+
+function cancelAppointment(id) {
+  const confirmed = window.confirm(
+    "Do you want to cancel this demo appointment request?"
+  );
+
+  if (!confirmed) return;
+
+  const appointments = getAppointments();
+  const updated = appointments.map(item => {
+    if (item.id === id && item.status === "Demo request saved") {
+      return { ...item, status: "Cancelled in demo" };
+    }
+    return item;
   });
 
-  validateAndUpdateUI();
-});
+  saveAppointments(updated);
+  renderAppointments();
+  renderSlots();
+}
 
-// Cancel Active Order
-cancelBtn.addEventListener("click", () => {
-  clearDeliveryTimers();
-  if (activeBot) {
-    activeBot.bot.status = "idle";
-    activeBot = null;
+bookingForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const doctor = getDoctor(selectedDoctor.value);
+  const name = document.getElementById("patientName").value.trim();
+  const age = Number(document.getElementById("patientAge").value);
+  const phone = document.getElementById("patientPhone").value.trim();
+  const concern = document.getElementById("concern").value;
+  const date = appointmentDate.value;
+  const time = selectedTime.value;
+  const consent = document.getElementById("demoConsent").checked;
+
+  if (!doctor) {
+    alert("Please select a doctor.");
+    return;
   }
-  animatedRobot.style.left = "2%";
-  liveLocationText.textContent = "Order cancelled — robot returned to base.";
-  trackerBox.classList.add("hidden");
-  cancelBtn.classList.add("hidden");
-  renderFleet();
-  validateAndUpdateUI();
-});
 
-// Payment Modal
-confirmArrivalBtn.addEventListener("click", () => {
-  if (!activeBot) return;
-  modalOrderInfo.textContent = `${activeBot.bot.name} is waiting outside Room ${activeBot.room}.`;
-  if (activeBot.payment === "cod") {
-    qrSection.classList.add("hidden");
-    codSection.classList.remove("hidden");
-    codBill.textContent = `₹${activeBot.totalAmount}`;
-    codInserted.textContent = `₹${activeBot.cashGiven}`;
-    codChange.textContent = `₹${activeBot.change}`;
-  } else {
-    qrSection.classList.remove("hidden");
-    codSection.classList.add("hidden");
-    qrTitle.textContent =
-      activeBot.payment === "phonepe"
-        ? "Scan PhonePe QR on Robot Screen:"
-        : "Scan UPI QR on Robot Screen:";
-    modalAmount.textContent = `₹${activeBot.totalAmount}`;
+  if (name.length < 2 || !Number.isInteger(age) ||
+      age < 1 || age > 120 || !/^[0-9]{10}$/.test(phone)) {
+    alert("Please check the patient name, age and 10-digit phone number.");
+    return;
   }
-  paymentSuccess.classList.add("hidden");
-  completePaymentBtn.classList.remove("hidden");
-  closeModalBtn.classList.add("hidden");
-  paymentModal.classList.remove("hidden");
-});
 
-completePaymentBtn.addEventListener("click", () => {
-  paymentSuccess.classList.remove("hidden");
-  completePaymentBtn.classList.add("hidden");
-  closeModalBtn.classList.remove("hidden");
-});
-
-closeModalBtn.addEventListener("click", () => {
-  paymentModal.classList.add("hidden");
-  clearDeliveryTimers();
-  if (activeBot) {
-    activeBot.bot.status = "idle";
-    activeBot = null;
+  if (!date || !time) {
+    alert("Please select an appointment date and demo time slot.");
+    return;
   }
-  cart = [];
-  animatedRobot.style.left = "2%";
-  liveLocationText.textContent = "Delivery completed!";
-  trackerBox.classList.add("hidden");
-  cancelBtn.classList.add("hidden");
-  renderFleet();
-  validateAndUpdateUI();
+
+  if (date < getLocalDateString()) {
+    alert("Please choose today or a future date.");
+    return;
+  }
+
+  if (!consent) {
+    alert("Please confirm that you understand this is a demo.");
+    return;
+  }
+
+  const appointments = getAppointments();
+
+  const duplicate = appointments.some(item =>
+    item.doctorId === doctor.id &&
+    item.date === date &&
+    item.time === time &&
+    item.status === "Demo request saved"
+  );
+
+  if (duplicate) {
+    alert("This demo slot has already been selected. Choose another time.");
+    renderSlots();
+    return;
+  }
+
+  const appointment = {
+    id: createAppointmentId(),
+    doctorId: doctor.id,
+    doctorName: doctor.name,
+    facility: doctor.facility,
+    city: doctor.city,
+    patientName: name,
+    age: age,
+    phone: phone,
+    concern: concern,
+    date: date,
+    time: time,
+    status: "Demo request saved",
+    createdAt: new Date().toISOString()
+  };
+
+  appointments.push(appointment);
+
+  try {
+    saveAppointments(appointments);
+  } catch (error) {
+    alert("Unable to save the request in this browser. Storage may be full or disabled.");
+    return;
+  }
+
+  bookingForm.reset();
+  selectedDoctorInfo.classList.add("hidden");
+  selectedTime.value = "";
+  renderSlots();
+  renderAppointments();
+  showDoctorInfo();
+
+  openConfirmation(appointment);
 });
 
-// Tab Switching
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll(".store-panel").forEach((p) => p.classList.add("hidden"));
-    document.getElementById(`store-${btn.dataset.store}`).classList.remove("hidden");
+doctorList.addEventListener("click", event => {
+  const profileButton = event.target.closest("[data-profile]");
+  const bookButton = event.target.closest("[data-book]");
+
+  if (profileButton) openProfile(profileButton.dataset.profile);
+  if (bookButton) selectDoctorForBooking(bookButton.dataset.book);
+});
+
+appointmentList.addEventListener("click", event => {
+  const cancelButton = event.target.closest("[data-cancel]");
+  if (cancelButton) cancelAppointment(cancelButton.dataset.cancel);
+});
+
+cityFilter.addEventListener("change", () => {
+  updateFacilityOptions();
+  renderDoctors();
+});
+
+typeFilter.addEventListener("change", () => {
+  updateFacilityOptions();
+  renderDoctors();
+});
+
+facilityFilter.addEventListener("change", renderDoctors);
+specialtyFilter.addEventListener("change", renderDoctors);
+searchInput.addEventListener("input", renderDoctors);
+
+selectedDoctor.addEventListener("change", showDoctorInfo);
+appointmentDate.addEventListener("change", renderSlots);
+
+document.getElementById("resetFilters").addEventListener("click", () => {
+  cityFilter.value = "";
+  typeFilter.value = "";
+  specialtyFilter.value = "";
+  searchInput.value = "";
+  updateFacilityOptions();
+  facilityFilter.value = "";
+  renderDoctors();
+});
+
+function showMysuru() {
+  cityFilter.value = "Mysuru";
+  typeFilter.value = "";
+  specialtyFilter.value = "";
+  searchInput.value = "";
+  updateFacilityOptions();
+  facilityFilter.value = "";
+  renderDoctors();
+  document.getElementById("find").scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("showMysuru").addEventListener("click", showMysuru);
+document.getElementById("mysuruLink").addEventListener("click", event => {
+  event.preventDefault();
+  showMysuru();
+});
+
+document.getElementById("closeModal").addEventListener("click", closeProfile);
+
+profileModal.addEventListener("click", event => {
+  if (event.target === profileModal) closeProfile();
+});
+
+document.getElementById("closeConfirmation").addEventListener("click", () => {
+  confirmationModal.classList.add("hidden");
+});
+
+document.getElementById("confirmationDone").addEventListener("click", () => {
+  confirmationModal.classList.add("hidden");
+});
+
+confirmationModal.addEventListener("click", event => {
+  if (event.target === confirmationModal) {
+    confirmationModal.classList.add("hidden");
+  }
+});
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("mainNav").classList.toggle("open");
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.remove("open");
   });
 });
 
-// Event Listeners
-[studentName, studentUsn, studentGender, studentDept, roomNumber, timeSlot, cashGivenInput].forEach((el) =>
-  el.addEventListener("input", validateAndUpdateUI)
-);
-document
-  .querySelectorAll('input[name="payment"]')
-  .forEach((r) => r.addEventListener("change", validateAndUpdateUI));
+// Prevent selecting past appointment dates.
+appointmentDate.min = getLocalDateString();
 
-// Init
-renderFoodColumns();
-renderStationeryAndXerox();
-renderFleet();
-validateAndUpdateUI();
+// Initial page setup.
+updateFacilityOptions();
+renderDoctorOptions();
+renderDoctors();
+renderAppointments();
+renderSlots();
